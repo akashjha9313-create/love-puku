@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,0.2);
+  width:90%;
+  max-width:360px;
+  animation:fadeIn 0.8s ease;
+}
+
+h1{color:#ff2e63;margin-bottom:10px;}
+p{color:#444;margin-bottom:20px;line-height:1.5;}
+
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  cursor:pointer;
+  margin:6px;
+}
+
+.yes{background:#ff2e63;color:#fff;}
+.no{background:#ddd;}
+
+.hidden{display:none;}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ❤️ HEART STYLES */
+.heart{
+  position:absolute;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="card" id="step1">
+  <h1>Hey Puku 💖</h1>
+  <p id="question">Can I ask you something? 🥺</p>
+  <button class="yes" onclick="nextQuestion()">Yes 😅</button>
+  <button class="no" onclick="nextQuestion()">No 😔</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="card hidden" id="step2">
+  <h1>One Last Question 💍</h1>
+  <p>Can you be my wife? 🥺❤️</p>
+  <button class="yes" onclick="finalPage()">Yes 💖</button>
+  <button class="no" id="noBtn">No 😒</button>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="final">
+  <h1>I Love You ❤️</h1>
+  <p>
+    You are honestly the most special person in my life 💖  
+    The way you talk, the way you smile… everything about you feels perfect to me.  
+    Being with you makes everything better.  
+    I don’t just like you… I truly love you ❤️  
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+
+/* QUESTIONS */
+const questions = [
+  "Can I ask you something? 🥺",
+  "Do you trust me? ❤️",
+  "Do you believe I really care about you? 💖",
+  "Have you ever thought about us forever? 💍",
+  "What if I say you mean everything to me? 🥺"
+];
+
+let qIndex = 0;
+
+function nextQuestion(){
+  qIndex++;
+  if(qIndex < questions.length){
+    document.getElementById("question").innerText = questions[qIndex];
+  } else {
+    goStep2();
+  }
+}
+
+/* STEP CHANGE */
+function goStep2(){
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  clearEffects();
+  startStep2Hearts();
+}
+
+function finalPage(){
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('final').classList.remove('hidden');
+  clearEffects();
+  startFinalHearts();
+}
+
+/* RUNNING NO BUTTON */
+noBtn.addEventListener('mouseover', () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+/* EFFECT CONTROL */
+let effectInterval;
+
+function clearEffects(){
+  clearInterval(effectInterval);
+}
+
+/* STEP 1 SOFT HEARTS */
+function startStep1Hearts(){
+  effectInterval = setInterval(()=>{
+    createHeart("💕",15);
+  },600);
+}
+
+/* STEP 2 STRONG HEARTS + SPARKLE */
+function startStep2Hearts(){
+  effectInterval = setInterval(()=>{
+    const symbols = ["💖","✨"];
+    createHeart(symbols[Math.floor(Math.random()*symbols.length)],20);
+  },400);
+}
+
+/* FINAL HEAVY HEART RAIN */
+function startFinalHearts(){
+  effectInterval = setInterval(()=>{
+    createHeart("❤️",25);
+  },200);
+}
+
+function createHeart(symbol,size){
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerText = symbol;
+
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (Math.random()*size + 10) + 'px';
+
+  document.body.appendChild(heart);
+  setTimeout(()=> heart.remove(),5000);
+}
+
+/* START FIRST EFFECT */
+startStep1Hearts();
+</script>
+
+</body>
+</html>
